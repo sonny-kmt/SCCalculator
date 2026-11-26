@@ -1,0 +1,54 @@
+{
+  "name": "loadout-forge",
+  "productName": "Loadout Forge",
+  "version": "1.0.0",
+  "description": "Star Citizen loadout and shop calculator",
+  "main": "electron/main.js",
+  "scripts": {
+    "start": "electron .",
+    "data": "node tools/fetch-data.mjs",
+    "dist": "electron-builder --win --publish never"
+  },
+  "build": {
+    "appId": "com.loadoutforge.app",
+    "productName": "Loadout Forge",
+    "files": [
+      "index.html",
+      "app.js",
+      "style.css",
+      "data/**",
+      "electron/**",
+      "build/icon.png"
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "build/icon.png"
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false
+    },
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "sonny-kmt",
+        "repo": "SCCalculator",
+        "releaseType": "release"
+      }
+    ]
+  },
+  "devDependencies": {
+    "electron": "^45.5.0",
+    "electron-builder": "^26.18.0"
+  },
+  "dependencies": {
+    "electron-updater": "^6.8.11"
+  },
+  "allowScripts": {
+    "electron-winstaller": false
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/sonny-kmt/SCCalculator.git"
+  }
+}

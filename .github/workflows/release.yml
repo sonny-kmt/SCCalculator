@@ -1,0 +1,26 @@
+# Push a tag like v1.0.1 to build the Windows installer with fresh game data
+# and publish it as a GitHub Release. Installed apps pick it up automatically.
+name: release
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - name: Refresh ship and component data
+        run: node tools/fetch-data.mjs
+      - name: Build and publish
+        run: npx electron-builder --win --publish always
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
